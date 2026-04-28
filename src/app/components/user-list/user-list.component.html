@@ -1,0 +1,100 @@
+<div class="container">
+  <h2>User Management</h2>
+  
+  <div class="row">
+    <!-- User List -->
+    <div class="col-md-6">
+      <h3>Users</h3>
+      <div class="list-group">
+        <a 
+          *ngFor="let user of users" 
+          class="list-group-item list-group-item-action"
+          [class.active]="selectedUser?.id === user.id"
+          (click)="selectUser(user)">
+          {{ user.name }}
+          <div class="float-end">
+            <button class="btn btn-sm btn-warning me-1" (click)="startEdit(user); $event.stopPropagation()">Edit</button>
+            <button class="btn btn-sm btn-danger" (click)="deleteUser(user.id); $event.stopPropagation()">Delete</button>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- User Details -->
+    <div class="col-md-6">
+      <div *ngIf="selectedUser && !editMode" class="card">
+        <div class="card-header">
+          <h3>{{ selectedUser.name }}</h3>
+        </div>
+        <div class="card-body">
+          <p><strong>Email:</strong> {{ selectedUser.email }}</p>
+          <p *ngIf="selectedUser.username"><strong>Username:</strong> {{ selectedUser.username }}</p>
+          <p *ngIf="selectedUser.phone"><strong>Phone:</strong> {{ selectedUser.phone }}</p>
+          <p *ngIf="selectedUser.website"><strong>Website:</strong> {{ selectedUser.website }}</p>
+        </div>
+      </div>
+
+      <!-- Edit Form -->
+      <div *ngIf="editMode" class="card">
+        <div class="card-header">
+          <h3>Edit User</h3>
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="updateUser()">
+            <div class="mb-3">
+              <label for="name" class="form-label">Name</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="name" 
+                name="name" 
+                [(ngModel)]="editUser.name" 
+                required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input 
+                type="email" 
+                class="form-control" 
+                id="email" 
+                name="email" 
+                [(ngModel)]="editUser.email" 
+                required>
+            </div>
+            <div class="mb-3">
+              <label for="username" class="form-label">Username</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="username" 
+                name="username" 
+                [(ngModel)]="editUser.username">
+            </div>
+            <div class="mb-3">
+              <label for="phone" class="form-label">Phone</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="phone" 
+                name="phone" 
+                [(ngModel)]="editUser.phone">
+            </div>
+            <div class="mb-3">
+              <label for="website" class="form-label">Website</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="website" 
+                name="website" 
+                [(ngModel)]="editUser.website">
+            </div>
+            <div class="d-flex justify-content-end">
+              <button type="button" class="btn btn-secondary me-2" (click)="cancelEdit()">Cancel</button>
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 
